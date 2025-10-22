@@ -1,0 +1,10 @@
+*.pyc
+*.egg-info
+bin/
+lib/
+include/
+.installed.cfg
+develop-eggs/
+parts/
+constraints-*-mxdev.txt
+requirements-*-mxdev.txt
