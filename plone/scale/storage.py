@@ -193,11 +193,6 @@ class AnnotationStorage(MutableMapping):
     def unhash(self, hash_key):
         return dict(hash_key)
 
-    def get_info_by_hash(self, hash):
-        for value in self.storage.values():
-            if value["key"] == hash:
-                return value
-
     def hash_key(self, **parameters):
         if "modified" in parameters:
             del parameters["modified"]
@@ -354,9 +349,6 @@ class AnnotationStorage(MutableMapping):
             # clear cache from scales older than one day
             elif self._modified_since(value["modified"], offset=KEEP_SCALE_MILLIS):
                 del self[key]
-
-    def __getitem__(self, uid):
-        return self.storage[uid]
 
     def __setitem__(self, id, scale):
         raise RuntimeError("New scales have to be created via scale()")
