@@ -213,59 +213,26 @@ class AnnotationStorage(MutableMapping):
         return f"{fieldname}-{dimension}-{hash_key}"
 
     def pre_scale(self, **parameters):
-        # This does *not* create a scale.
-        # It only prepares info.
-        logger.debug(f"Pre scale {parameters}")
+        """Pre-register a unique id for a scale, without actually scaling.
+
+        In other words: no use of Pillow allowed.
+        """
         uid = self.hash_key(**parameters)
-        # self.clear()
-        # logger.debug(list(self.storage.keys()))
-        info = self.get(uid)
-        if info is not None and not self._modified_since(info["modified"]):
-            logger.debug(f"Pre scale returns old {info}")
-            return info
-
-        scaling_factory = IImageScaleFactory(self.context, None)
-        if scaling_factory is None:
-            # There is nothing we can do.
-            return
-        fieldname = parameters.get("fieldname", None)
-        if scaling_factory.get_original_value(fieldname=fieldname) is None:
-            # Either an empty field, or the field does not exist.
-            return
-
-        # There is no info, or it is outdated.  Recreate the scale info.
-        # We need width and height for various reasons.
-        # Start with a basis.
-        width = parameters.get("width")
-        height = parameters.get("height")
-        mimetype = ""
-        if "fieldname" in parameters:
-            # We should get this in a different way probably.
-            field = getattr(self.context, parameters["fieldname"], None)
-            if field:
-                orig_width, orig_height = field.getImageSize()
-                mode = get_scale_mode(
-                    parameters.get("direction") or parameters.get("mode") or "contain"
-                )
-                width, height = calculate_scaled_dimensions(
-                    orig_width, orig_height, width, height, mode
-                )
-                mimetype = field.contentType
-        if not (width and height):
-            width = height = 400
         key = self.hash(**parameters)
+        fieldname = parameters.get("fieldname")
+    
         info = dict(
             uid=uid,
+            data=None,  # No actual image data yet
             key=key,
-            modified=int(time() * 1000),
-            mimetype=mimetype,
-            data=None,
-            width=width,
-            height=height,
+            modified=self.modified_time or int(time() * 1000),
         )
+        if fieldname:
+            info["fieldname"] = fieldname
+    
         self.storage[uid] = info
-        logger.debug(f"Pre scale returns new {info}")
-        return info
+        logger.debug(f"Pre-registered scale: {uid}")
+        return uid
 
     def generate_scale(self, uid=None, **parameters):
         logger.debug("Generating scale...")
