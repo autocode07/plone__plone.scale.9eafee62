@@ -96,15 +96,6 @@ class ScalesDict(PersistentDict):
         for key in old:
             if key not in new:
                 deleted.append(key)
-        for key in deleted:
-            if key in saved:
-                if old[key]["modified"] == saved[key]["modified"]:
-                    # unchanged by saved, deleted by new
-                    logger.debug("deleted %s" % repr(key))
-                    del saved[key]
-                else:
-                    # modified by saved, deleted by new
-                    self.raise_conflict(saved[key], new[key])
         for key in added:
             if key in saved:
                 # added by saved, added by new
@@ -112,17 +103,6 @@ class ScalesDict(PersistentDict):
             else:
                 # not in saved, added by new
                 logger.debug("added %s" % repr(key))
-                saved[key] = new[key]
-        for key in modified:
-            if key not in saved:
-                # deleted by saved, modified by new
-                self.raise_conflict(saved[key], new[key])
-            elif saved[key]["modified"] != old[key]["modified"]:
-                # modified by saved, modified by new
-                self.raise_conflict(saved[key], new[key])
-            else:
-                # unchanged in saved, modified by new
-                logger.debug("modified %s" % repr(key))
                 saved[key] = new[key]
         return dict(data=saved)
 
