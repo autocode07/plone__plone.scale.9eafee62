@@ -128,7 +128,7 @@ class ScalesDict(PersistentDict):
 
 
 @implementer(IImageScaleStorage)
-class AnnotationStorage(MutableMapping):
+class AnnotationStorage():
     """An abstract storage for image scale data using annotations and
     implementing :class:`IImageScaleStorage`. Image data is stored as an
     annotation on the object container, i.e. the image. This is needed
