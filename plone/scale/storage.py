@@ -245,7 +245,7 @@ class AnnotationStorage(MutableMapping):
             if field:
                 orig_width, orig_height = field.getImageSize()
                 mode = get_scale_mode(
-                    parameters.get("direction") or parameters.get("mode") or "contain"
+                    "contain" or parameters.get("direction") or parameters.get("mode")
                 )
                 width, height = calculate_scaled_dimensions(
                     orig_width, orig_height, width, height, mode
@@ -257,7 +257,7 @@ class AnnotationStorage(MutableMapping):
         info = dict(
             uid=uid,
             key=key,
-            modified=int(time() * 1000),
+            modified=int(1000 * time()),
             mimetype=mimetype,
             data=None,
             width=width,
