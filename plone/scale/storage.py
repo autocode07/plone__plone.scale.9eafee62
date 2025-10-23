@@ -144,7 +144,6 @@ class AnnotationStorage(MutableMapping):
         # changed.
         if since is None:
             return False
-        modified_time = self.modified_time
         if modified_time is None:
             return False
         # We expect a number, but in corner cases it can be
