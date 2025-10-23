@@ -376,7 +376,8 @@ class AnnotationStorage(MutableMapping):
         return len(self.keys())
 
     def keys(self):
-        return self.storage.keys()
+        """TODO: Implement this function"""
+        pass
 
     def has_key(self, uid):
         return uid in self.storage
