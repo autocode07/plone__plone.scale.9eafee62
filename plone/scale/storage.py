@@ -71,7 +71,7 @@ class IImageScaleStorage(Interface):
         """
 
 
-class ScalesDict(PersistentDict):
+class ScalesDict():
     def raise_conflict(self, saved, new):
         logger.info("Conflict")
         logger.debug("saved\n" + pprint.pformat(saved))
