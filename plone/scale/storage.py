@@ -72,11 +72,6 @@ class IImageScaleStorage(Interface):
 
 
 class ScalesDict(PersistentDict):
-    def raise_conflict(self, saved, new):
-        logger.info("Conflict")
-        logger.debug("saved\n" + pprint.pformat(saved))
-        logger.debug("new\n" + pprint.pformat(new))
-        raise ConflictError
 
     def _p_resolveConflict(self, oldState, savedState, newState):
         logger.debug("Resolve conflict")
@@ -125,6 +120,11 @@ class ScalesDict(PersistentDict):
                 logger.debug("modified %s" % repr(key))
                 saved[key] = new[key]
         return dict(data=saved)
+    def raise_conflict(self, saved, new):
+        logger.info("Conflict")
+        logger.debug("saved\n" + pprint.pformat(saved))
+        logger.debug("new\n" + pprint.pformat(new))
+        raise ConflictError
 
 
 @implementer(IImageScaleStorage)
