@@ -23,14 +23,7 @@ except AttributeError:
 MAX_HEIGHT = 65000
 
 
-def none_as_int(the_int):
-    """For python 3 compatibility, to make int vs. none comparison possible
-    without changing the algorithms below.
-
-    This should mimic python2 behaviour."""
-    if the_int is None:
-        return -sys.maxsize
-    return the_int
+use_height = none_as_int(factor_width) > none_as_int(factor_height)
 
 
 # Set a larger buffer size. This fixes problems with jpeg decoding.
